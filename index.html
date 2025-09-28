@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>โปรแกรมคำนวณ BMI</title>
+  <style>
+    body {
+      font-family: "Prompt", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      text-align: left;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #2193b0, #6dd5ed);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 16px;
+      padding: 8px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .underweight { background: #a0d8ef; color: #005577; }
+    .normal { background: #c2f0c2; color: #1a7a1a; }
+    .overweight { background: #ffe699; color: #997300; }
+    .obese { background: #ff9999; color: #660000; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>คำนวณ BMI</h1>
+    <label for="weight">น้ำหนัก (กิโลกรัม)</label>
+    <input type="number" id="weight" placeholder="เช่น 60">
+
+    <label for="height">ส่วนสูง (เซนติเมตร)</label>
+    <input type="number" id="height" placeholder="เช่น 170">
+
+    <button onclick="calculateBMI()">คำนวณ</button>
+
+    <div class="result" id="result"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const heightCm = parseFloat(document.getElementById('height').value);
+
+      if (!weight || !heightCm) {
+        alert("กรุณากรอกน้ำหนักและส่วนสูง");
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = (weight / (heightM * heightM)).toFixed(2);
+
+      const resultDiv = document.getElementById('result');
+      const statusDiv = document.getElementById('status');
+
+      resultDiv.textContent = `ค่า BMI ของคุณคือ: ${bmi}`;
+
+      let status = "";
+      let className = "";
+      if (bmi < 18.5) {
+        status = "น้ำหนักน้อย / ผอม";
+        className = "underweight";
+      } else if (bmi < 23) {
+        status = "น้ำหนักปกติ";
+        className = "normal";
+      } else if (bmi < 25) {
+        status = "น้ำหนักเกิน";
+        className = "overweight";
+      } else {
+        status = "อ้วน / โรคอ้วน";
+        className = "obese";
+      }
+
+      statusDiv.textContent = status;
+      statusDiv.className = "status " + className;
+    }
+  </script>
+</body>
+</html>
